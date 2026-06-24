@@ -1,0 +1,24 @@
+services:
+  almoxarifado:
+    build: .
+    ports:
+      - "8081:8080"
+    command: >
+      java -jar app.jar
+      --spring.main.sources=br.com.petfriends.almoxarifado.application.AlmoxarifadoServiceApplication
+
+  pedidos:
+    build: .
+    ports:
+      - "8082:8080"
+    command: >
+      java -jar app.jar
+      --spring.main.sources=br.com.petfriends.pedidos.application.PedidosServiceApplication
+
+  transporte:
+    build: .
+    ports:
+      - "8083:8080"
+    command: >
+      java -jar app.jar
+      --spring.main.sources=br.com.petfriends.transporte.application.TransporteServiceApplication
